@@ -1,0 +1,223 @@
+/* CONTAINER DE FICHO / LIVRO ABERTO (DOUBLE PAGE) */
+.book-container {
+  width: 100%;
+  max-width: 1350px;
+  min-height: 820px;
+  margin: 30px auto;
+  padding: 30px;
+  background: var(--queen-pink);
+  border: 4px solid var(--middle-purple);
+  border-radius: 35px;
+  box-shadow: 
+    0 20px 45px rgba(58, 52, 91, 0.25),
+    0 0 0 10px rgba(255, 255, 255, 0.7);
+  display: flex;
+  position: relative;
+  overflow: hidden;
+}
+
+/* ESPINHA CENTRAL DE ARGOLAS DO FICHÁRIO */
+.binder-spine {
+  position: absolute;
+  left: 360px;
+  top: 0;
+  bottom: 0;
+  width: 30px;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-around;
+  align-items: center;
+  padding: 40px 0;
+  pointer-events: none;
+}
+
+.binder-ring {
+  width: 32px;
+  height: 14px;
+  background: linear-gradient(180deg, #E5B374 0%, #C48E4E 50%, #8C5E26 100%);
+  border-radius: 10px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3), inset 0 1px 2px rgba(255, 255, 255, 0.8);
+}
+
+/* FITA MARCADA DE PÁGINA COM PINGENTE */
+.binder-charm-ribbon {
+  position: absolute;
+  left: 372px;
+  top: 0;
+  width: 6px;
+  height: 280px;
+  background: var(--middle-purple);
+  z-index: 11;
+  box-shadow: 2px 2px 5px rgba(0,0,0,0.15);
+}
+
+.binder-charm {
+  position: absolute;
+  bottom: -22px;
+  left: -15px;
+  background: white;
+  border: 2px solid var(--middle-purple);
+  border-radius: 50%;
+  width: 36px;
+  height: 36px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 1.2rem;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+  animation: float 3s ease-in-out infinite;
+}
+
+/* LADO ESQUERDO (PÁGINA DO BOLSO / SIDEBAR) */
+.book-left {
+  width: 340px;
+  flex-shrink: 0;
+  background: #FFF8FA;
+  border-right: 3px dashed var(--middle-purple);
+  border-top-left-radius: 25px;
+  border-bottom-left-radius: 25px;
+  padding: 30px 20px;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  overflow-y: auto;
+  box-shadow: inset -5px 0 15px rgba(209, 131, 169, 0.1);
+}
+
+/* BOLSO INFERIOR DO FICHÁRIO (Inspired by Image 2 pocket) */
+.pocket-decoration {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 210px;
+  background-color: var(--pocket-bg);
+  background-image: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 15px,
+    var(--pocket-grid) 15px,
+    var(--pocket-grid) 16px
+  ), repeating-linear-gradient(
+    90deg,
+    transparent,
+    transparent 15px,
+    var(--pocket-grid) 15px,
+    var(--pocket-grid) 16px
+  );
+  border-top: 3px solid var(--middle-purple);
+  border-top-left-radius: 20px;
+  border-top-right-radius: 20px;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.pocket-lace-trim {
+  position: absolute;
+  top: -12px;
+  left: 0;
+  right: 0;
+  height: 14px;
+  background: repeating-linear-gradient(
+    90deg,
+    #FFFFFF,
+    #FFFFFF 12px,
+    transparent 12px,
+    transparent 18px
+  );
+  border-bottom: 2px solid var(--middle-purple);
+  border-radius: 10px;
+}
+
+/* LADO DIREITO (PÁGINA PAUTADA / CONTEÚDO DO LIVRO) */
+.book-right {
+  flex: 1;
+  background: var(--paper-bg);
+  border-top-right-radius: 25px;
+  border-bottom-right-radius: 25px;
+  padding: 45px 50px 70px 50px;
+  overflow-y: auto;
+  position: relative;
+
+  /* PAUTAS DO PAPEL DO DIÁRIO */
+  background-image: linear-gradient(var(--paper-line) 1px, transparent 1px);
+  background-size: 100% 32px;
+  line-height: 32px;
+}
+
+/* BARRA DE ÁUDIO ESTÉTICA NO RODAPÉ DA PÁGINA (Bottom Music Player Bar inspired by Image 2) */
+.page-footer-player {
+  position: sticky;
+  bottom: -30px;
+  left: 0;
+  right: 0;
+  background: rgba(255, 255, 255, 0.95);
+  border: 1.5 solid var(--middle-purple);
+  border-radius: 20px;
+  padding: 10px 20px;
+  margin-top: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-shadow: 0 4px 15px rgba(113, 85, 122, 0.15);
+  z-index: 5;
+  backdrop-filter: blur(4px);
+}
+
+.player-controls {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--old-lavender);
+  font-size: 1.1rem;
+  font-weight: bold;
+}
+
+.player-time {
+  font-family: "Fredoka", sans-serif;
+  font-size: 0.85rem;
+  color: var(--old-lavender);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.player-bar {
+  width: 140px;
+  height: 6px;
+  background: #F0CFDC;
+  border-radius: 10px;
+  overflow: hidden;
+  position: relative;
+}
+
+.player-progress {
+  width: 45%;
+  height: 100%;
+  background: var(--middle-purple);
+}
+
+/* RESPONSIVIDADE DO LIVRO */
+@media (max-width: 1024px) {
+  .book-container {
+    flex-direction: column;
+    min-height: auto;
+  }
+
+  .binder-spine, .binder-charm-ribbon {
+    display: none;
+  }
+
+  .book-left {
+    width: 100%;
+    border-right: none;
+    border-bottom: 3px dashed var(--middle-purple);
+    border-radius: 25px 25px 0 0;
+  }
+
+  .book-right {
+    border-radius: 0 0 25px 25px;
+    padding: 30px 25px;
+  }
+}

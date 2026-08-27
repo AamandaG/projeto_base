@@ -1,0 +1,116 @@
+.home {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 40px 20px;
+  background-color: var(--queen-pink);
+  background-image: repeating-linear-gradient(
+    45deg,
+    var(--queen-pink) 0px,
+    var(--queen-pink) 15px,
+    #F8D7E6 15px,
+    #F8D7E6 30px
+  );
+}
+
+.title-area {
+  margin-bottom: 25px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+
+.welcome-subtitle {
+  font-family: "Mea Culpa", cursive;
+  font-size: 4.2rem;
+  color: var(--middle-purple);
+  line-height: 1;
+  text-shadow: 1px 1px 0px #FFFFFF;
+}
+
+.storybook-title {
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 3.5rem;
+  font-weight: 700;
+  color: var(--jacarta);
+  letter-spacing: -1px;
+  line-height: 1;
+  text-transform: uppercase;
+  margin-top: -10px;
+}
+
+.diary-title {
+  font-family: "Cormorant Garamond", serif;
+  font-size: 2.2rem;
+  font-style: italic;
+  color: var(--old-lavender);
+  margin-top: 2px;
+}
+
+.welcome-text {
+  font-family: "Cormorant Garamond", serif;
+  font-size: 1.35rem;
+  color: var(--brown-chocolate);
+  max-width: 580px;
+  margin: 0 auto 35px auto;
+  line-height: 1.6;
+}
+
+.home-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 16px;
+}
+
+.home-buttons button {
+  padding: 14px 28px;
+  font-size: 1.05rem;
+  border-radius: 14px;
+  box-shadow: 0 6px 15px rgba(113, 85, 122, 0.2);
+}
+
+/* DECORAÇÕES PETS EM POSIÇÃO ABSOLUTA */
+.pet {
+  position: absolute;
+  object-fit: contain;
+  filter: drop-shadow(0 6px 12px rgba(58, 52, 91, 0.2));
+  pointer-events: none;
+  z-index: 5;
+}
+
+.pet-lacinho {
+  width: 110px;
+  height: 110px;
+  top: -25px;
+  right: -20px;
+  animation: floatPet 4s ease-in-out infinite;
+}
+
+.pet-bambi {
+  width: 100px;
+  height: 90px;
+  bottom: -15px;
+  left: -20px;
+  animation: floatPetSlow 5s ease-in-out infinite;
+}
+
+@keyframes floatPet {
+  0%, 100% {
+    transform: translateY(0px) rotate(-6deg);
+  }
+  50% {
+    transform: translateY(-12px) rotate(6deg);
+  }
+}
+
+@keyframes floatPetSlow {
+  0%, 100% {
+    transform: translateY(0px) rotate(6deg);
+  }
+  50% {
+    transform: translateY(10px) rotate(-6deg);
+  }
+}

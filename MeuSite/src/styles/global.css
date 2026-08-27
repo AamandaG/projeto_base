@@ -1,0 +1,152 @@
+@import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Playfair+Display:wght@500;600;700&family=Mea+Culpa&family=Fredoka:wght@400;500;600&display=swap");
+
+:root {
+  /* PALETA OFICIAL DO FIGMA / INSPIRAÇÃO */
+  --jacarta: #3A345B;
+  --queen-pink: #F3C8DD;
+  --middle-purple: #D183A9;
+  --old-lavender: #71557A;
+  --brown-chocolate: #4B1535;
+
+  /* CORES DERIVADAS ACONCHEGANTES */
+  --paper-bg: #FFFDF9;
+  --paper-line: #E8D3DF;
+  --pocket-bg: #F9E7F1;
+  --pocket-grid: #F0CFDC;
+  --card-bg: #FFFFFF;
+  --gold-accent: #E5B374;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  color: var(--brown-chocolate);
+  background-color: var(--queen-pink);
+  background-image: repeating-linear-gradient(
+    45deg,
+    var(--queen-pink) 0px,
+    var(--queen-pink) 15px,
+    #F8D7E6 15px,
+    #F8D7E6 30px
+  );
+  min-height: 100vh;
+  overflow-x: hidden;
+  line-height: 1.6;
+}
+
+/* TIPOGRAFIA & CABEÇALHOS */
+h1, h2, h3 {
+  font-family: "Playfair Display", serif;
+  color: var(--jacarta);
+}
+
+.script-font {
+  font-family: "Mea Culpa", cursive;
+}
+
+/* BOTÕES PADRONIZADOS NA PALETA */
+button, .btn {
+  font-family: "Fredoka", "Cormorant Garamond", sans-serif;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.25s cubic-bezier(0.25, 0.8, 0.25, 1);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.btn-primary {
+  background: var(--old-lavender);
+  color: #FFFFFF;
+  padding: 12px 22px;
+  font-size: 1rem;
+  font-weight: 500;
+  box-shadow: 0 4px 10px rgba(113, 85, 122, 0.25);
+}
+
+.btn-primary:hover {
+  background: var(--brown-chocolate);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 14px rgba(75, 21, 53, 0.35);
+}
+
+.btn-secondary {
+  background: var(--middle-purple);
+  color: #FFFFFF;
+  padding: 10px 18px;
+  font-size: 0.95rem;
+}
+
+.btn-secondary:hover {
+  background: var(--jacarta);
+  transform: translateY(-2px);
+}
+
+.btn-outline {
+  background: transparent;
+  border: 2px solid var(--old-lavender);
+  color: var(--old-lavender);
+  padding: 10px 18px;
+}
+
+.btn-outline:hover {
+  background: var(--old-lavender);
+  color: #FFFFFF;
+}
+
+.btn-danger {
+  background: #C84B68;
+  color: white;
+  padding: 8px 14px;
+}
+
+.btn-danger:hover {
+  background: #A02B45;
+}
+
+/* DECORAÇÕES E ÍCONES FLUTUANTES */
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-8px) rotate(2deg);
+  }
+}
+
+@keyframes pulseGlow {
+  0%, 100% {
+    box-shadow: 0 8px 25px rgba(113, 85, 122, 0.2);
+  }
+  50% {
+    box-shadow: 0 12px 35px rgba(209, 131, 169, 0.4);
+  }
+}
+
+/* BARRA DE ROLAGEM ACONCHEGANTE */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--queen-pink);
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--middle-purple);
+  border-radius: 10px;
+  border: 2px solid var(--queen-pink);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--old-lavender);
+}

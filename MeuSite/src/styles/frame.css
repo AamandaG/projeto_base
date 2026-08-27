@@ -1,0 +1,100 @@
+.frame-wrapper {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+/* MOLDURA EXTERNA DO LIVRO / DIÁRIO */
+.book-frame {
+  width: 100%;
+  max-width: 950px;
+  min-height: 650px;
+  background-color: #FFFFFF;
+  background-image: url("/rendinha.png");
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+  border-radius: 30px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 60px 50px;
+  box-shadow: 
+    0 15px 35px rgba(58, 52, 91, 0.15),
+    0 0 0 8px rgba(243, 200, 221, 0.6),
+    0 0 25px rgba(209, 131, 169, 0.3);
+  position: relative;
+  animation: floatFrame 5s ease-in-out infinite;
+  transition: all 0.3s ease;
+}
+
+/* CONTEÚDO DENTRO DA MOLDURA */
+.frame-content {
+  width: 100%;
+  height: 100%;
+  background: rgba(255, 253, 249, 0.92);
+  backdrop-filter: blur(4px);
+  border: 2px dashed var(--middle-purple);
+  border-radius: 22px;
+  padding: 40px 30px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  position: relative;
+  box-shadow: inset 0 0 15px rgba(243, 200, 221, 0.4);
+}
+
+/* CANTO DE RENDINHA / FITA DECORATIVA DA MOLDURA */
+.frame-lace-corner {
+  position: absolute;
+  width: 50px;
+  height: 50px;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.frame-lace-top-left {
+  top: 15px;
+  left: 15px;
+  border-top: 3px solid var(--middle-purple);
+  border-left: 3px solid var(--middle-purple);
+  border-top-left-radius: 12px;
+}
+
+.frame-lace-top-right {
+  top: 15px;
+  right: 15px;
+  border-top: 3px solid var(--middle-purple);
+  border-right: 3px solid var(--middle-purple);
+  border-top-right-radius: 12px;
+}
+
+.frame-lace-bottom-left {
+  bottom: 15px;
+  left: 15px;
+  border-bottom: 3px solid var(--middle-purple);
+  border-left: 3px solid var(--middle-purple);
+  border-bottom-left-radius: 12px;
+}
+
+.frame-lace-bottom-right {
+  bottom: 15px;
+  right: 15px;
+  border-bottom: 3px solid var(--middle-purple);
+  border-right: 3px solid var(--middle-purple);
+  border-bottom-right-radius: 12px;
+}
+
+/* ANIMAÇÃO FLUTUANTE SUAVE */
+@keyframes floatFrame {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}

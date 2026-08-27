@@ -1,0 +1,71 @@
+.editor-page {
+  min-height: 100vh;
+  padding: 30px 20px;
+  background-color: var(--queen-pink);
+  background-image: repeating-linear-gradient(
+    45deg,
+    var(--queen-pink) 0px,
+    var(--queen-pink) 15px,
+    #F8D7E6 15px,
+    #F8D7E6 30px
+  );
+}
+
+.editor-container {
+  max-width: 1000px;
+  margin: 0 auto;
+  background: var(--paper-bg);
+  border: 3px solid var(--middle-purple);
+  border-radius: 28px;
+  box-shadow: 0 15px 35px rgba(58, 52, 91, 0.2);
+  padding: 35px 40px;
+}
+
+.chapter-title-input {
+  width: 100%;
+  border: 2px solid #E8D3DF;
+  padding: 14px 18px;
+  font-size: 1.8rem;
+  font-family: "Playfair Display", serif;
+  color: var(--jacarta);
+  border-radius: 14px;
+  margin-bottom: 20px;
+  outline: none;
+  background: white;
+  transition: 0.3s;
+}
+
+.chapter-title-input:focus {
+  border-color: var(--middle-purple);
+  box-shadow: 0 0 0 4px rgba(209, 131, 169, 0.2);
+}
+
+.chapter-textarea {
+  width: 100%;
+  border: 2px solid #E8D3DF;
+  padding: 20px;
+  font-size: 1.15rem;
+  font-family: "Cormorant Garamond", serif;
+  color: var(--brown-chocolate);
+  border-radius: 14px;
+  margin-bottom: 25px;
+  outline: none;
+  resize: vertical;
+  min-height: 380px;
+  line-height: 32px;
+  background: white;
+  background-image: linear-gradient(var(--paper-line) 1px, transparent 1px);
+  background-size: 100% 32px;
+  transition: 0.3s;
+}
+
+.chapter-textarea:focus {
+  border-color: var(--middle-purple);
+  box-shadow: 0 0 0 4px rgba(209, 131, 169, 0.2);
+}
+
+.editor-buttons {
+  display: flex;
+  gap: 12px;
+  justify-content: flex-end;
+}

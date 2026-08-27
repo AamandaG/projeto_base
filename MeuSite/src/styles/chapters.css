@@ -1,0 +1,79 @@
+.stories-page {
+  min-height: 100vh;
+  padding: 20px;
+  background-color: var(--queen-pink);
+  background-image: repeating-linear-gradient(
+    45deg,
+    var(--queen-pink) 0px,
+    var(--queen-pink) 15px,
+    #F8D7E6 15px,
+    #F8D7E6 30px
+  );
+}
+
+.story-shelf-header {
+  margin-bottom: 25px;
+  border-bottom: 2px dashed var(--middle-purple);
+  padding-bottom: 15px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.story-shelf-header h1 {
+  font-family: "Playfair Display", serif;
+  font-size: 2.2rem;
+  color: var(--jacarta);
+  margin: 0;
+}
+
+.chapters-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 22px;
+  margin-top: 20px;
+}
+
+.chapter-shelf-card {
+  background: #FFFFFF;
+  border: 2px solid var(--middle-purple);
+  border-radius: 18px;
+  padding: 20px;
+  box-shadow: 0 6px 15px rgba(209, 131, 169, 0.15);
+  transition: all 0.3s ease;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  position: relative;
+}
+
+.chapter-shelf-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 25px rgba(209, 131, 169, 0.3);
+  border-color: var(--old-lavender);
+}
+
+.chapter-shelf-card h3 {
+  font-family: "Playfair Display", serif;
+  font-size: 1.25rem;
+  color: var(--jacarta);
+  margin-bottom: 8px;
+}
+
+.chapter-shelf-card p {
+  color: var(--brown-chocolate);
+  font-size: 0.95rem;
+  line-height: 1.5;
+  margin-bottom: 15px;
+}
+
+.chapter-shelf-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 15px;
+}
+
+.chapter-shelf-actions button, .chapter-shelf-actions a {
+  flex: 1;
+  text-decoration: none;
+}
