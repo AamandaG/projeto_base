@@ -1,4 +1,6 @@
+import { useState, useEffect } from "react";
 import { Link, useNavigate } from "react-router-dom";
+import { getCurrentUser, isWriter } from "../services/auth";
 import "../styles/sidebar.css";
 
 export default function Sidebar({
@@ -8,8 +10,17 @@ export default function Sidebar({
   createNewChapter
 }) {
   const navigate = useNavigate();
+  const [user, setUser] = useState(getCurrentUser());
+
+  useEffect(() => {
+    setUser(getCurrentUser());
+  }, []);
 
   const handleCreateNew = () => {
+    if (!isWriter(user)) {
+      navigate("/become-writer");
+      return;
+    }
     if (createNewChapter) {
       createNewChapter();
     } else {
@@ -24,9 +35,15 @@ export default function Sidebar({
       </div>
 
       <div className="sidebar-nav-actions">
-        <button className="btn-sidebar-add" onClick={handleCreateNew}>
-          + Novo Capítulo
-        </button>
+        {isWriter(user) ? (
+          <button className="btn-sidebar-add" onClick={handleCreateNew}>
+            + Novo Capítulo
+          </button>
+        ) : (
+          <Link to="/become-writer" className="btn-sidebar-add" style={{ textDecoration: "none", textAlign: "center", fontSize: "0.82rem" }}>
+            ✨ Quero Escrever
+          </Link>
+        )}
         <Link to="/" className="btn-sidebar-home" title="Página Inicial">
           🏠
         </Link>
@@ -37,8 +54,8 @@ export default function Sidebar({
 
       <div className="chapters-tab-list">
         {chapters.length === 0 ? (
-          <div className="empty-state" style={{ textAlign: "center", padding: "20px", color: "var(--old-lavender)" }}>
-            Nenhum capítulo salvo ainda. Clique em "+ Novo Capítulo" para criar! ✨
+          <div className="empty-state" style={{ textAlign: "center", padding: "20px", color: "var(--old-lavender)", fontSize: "0.9rem" }}>
+            Nenhum capítulo disponível no momento. ✨
           </div>
         ) : (
           chapters.map((chapter) => {

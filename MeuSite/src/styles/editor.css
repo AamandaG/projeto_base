@@ -40,6 +40,19 @@
   box-shadow: 0 0 0 4px rgba(209, 131, 169, 0.2);
 }
 
+.editor-grid-two-col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.editor-grid-story-form {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 25px;
+}
+
 .chapter-textarea {
   width: 100%;
   border: 2px solid #E8D3DF;
@@ -68,4 +81,41 @@
   display: flex;
   gap: 12px;
   justify-content: flex-end;
+  flex-wrap: wrap;
+}
+
+@media (max-width: 768px) {
+  .editor-page {
+    padding: 16px 10px;
+  }
+
+  .editor-container {
+    padding: 20px 16px;
+    border-radius: 20px;
+  }
+
+  .chapter-title-input {
+    font-size: 1.3rem;
+    padding: 10px 14px;
+  }
+
+  .editor-grid-two-col,
+  .editor-grid-story-form {
+    grid-template-columns: 1fr;
+    gap: 15px;
+  }
+
+  .chapter-textarea {
+    min-height: 240px;
+    padding: 14px;
+    font-size: 1.05rem;
+  }
+
+  .editor-buttons {
+    flex-direction: column;
+  }
+
+  .editor-buttons button {
+    width: 100%;
+  }
 }

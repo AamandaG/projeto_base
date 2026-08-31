@@ -71,9 +71,31 @@
   display: flex;
   gap: 8px;
   margin-top: 15px;
+  flex-wrap: wrap;
 }
 
 .chapter-shelf-actions button, .chapter-shelf-actions a {
   flex: 1;
   text-decoration: none;
+}
+
+@media (max-width: 600px) {
+  .story-shelf-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .story-shelf-header h1 {
+    font-size: 1.7rem;
+  }
+
+  .chapters-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .chapter-shelf-card {
+    padding: 16px;
+  }
 }

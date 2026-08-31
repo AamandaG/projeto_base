@@ -107,3 +107,36 @@ export function upgradeToWriter() {
 export function logoutUser() {
   localStorage.removeItem(AUTH_USER_KEY);
 }
+
+export function isWriter(user) {
+  return !!user && user.role === "writer";
+}
+
+export function isReader(user) {
+  return !user || user.role === "reader";
+}
+
+export function canEditStory(story, user) {
+  if (!user || user.role !== "writer" || !story) return false;
+  if (story.userId && user.id) {
+    return String(story.userId) === String(user.id);
+  }
+  if (story.author && user.name) {
+    return story.author.trim().toLowerCase() === user.name.trim().toLowerCase();
+  }
+  return false;
+}
+
+export function canEditChapter(chapter, story, user) {
+  if (!user || user.role !== "writer" || !chapter) return false;
+  if (chapter.userId && user.id) {
+    return String(chapter.userId) === String(user.id);
+  }
+  if (chapter.author && user.name) {
+    return chapter.author.trim().toLowerCase() === user.name.trim().toLowerCase();
+  }
+  if (story && canEditStory(story, user)) {
+    return true;
+  }
+  return false;
+}

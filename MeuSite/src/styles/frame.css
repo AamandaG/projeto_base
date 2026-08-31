@@ -98,3 +98,26 @@
     transform: translateY(-8px);
   }
 }
+
+@media (max-width: 768px) {
+  .frame-wrapper {
+    padding: 8px 4px;
+  }
+
+  .book-frame {
+    padding: 24px 14px;
+    min-height: auto;
+    border-radius: 20px;
+    box-shadow: 0 10px 20px rgba(58, 52, 91, 0.15), 0 0 0 4px rgba(243, 200, 221, 0.6);
+  }
+
+  .frame-content {
+    padding: 24px 12px;
+    border-radius: 16px;
+  }
+
+  .frame-lace-corner {
+    width: 25px;
+    height: 25px;
+  }
+}

@@ -183,7 +183,45 @@
 }
 
 @media (max-width: 850px) {
+  .create-page {
+    padding: 16px 10px;
+  }
+
+  .create-container {
+    padding: 20px 14px;
+    border-radius: 20px;
+  }
+
+  .create-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+  }
+
+  .create-actions {
+    width: 100%;
+  }
+
+  .create-actions a,
+  .create-actions button {
+    flex: 1;
+    text-align: center;
+    justify-content: center;
+    font-size: 0.85rem;
+    padding: 8px 12px;
+  }
+
   .create-form-grid {
     grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  form[style*="gridTemplateColumns"] {
+    grid-template-columns: 1fr !important;
+    gap: 20px !important;
+  }
+
+  .form-textarea {
+    min-height: 220px;
   }
 }

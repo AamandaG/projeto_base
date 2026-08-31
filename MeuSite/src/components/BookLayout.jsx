@@ -1,8 +1,29 @@
+import { useState } from "react";
 import "../styles/book-layout.css";
 
 export default function BookLayout({ sidebar, children }) {
+  const [mobileTab, setMobileTab] = useState("content"); // "sidebar" | "content"
+
   return (
     <div className="book-container">
+      {/* SELETOR MOBILE ENTRE ÍNDICE E CONTEÚDO */}
+      <div className="book-mobile-tab-switch">
+        <button
+          type="button"
+          className={`book-mobile-tab-btn ${mobileTab === "sidebar" ? "active" : ""}`}
+          onClick={() => setMobileTab("sidebar")}
+        >
+          📑 Índice & Capítulos
+        </button>
+        <button
+          type="button"
+          className={`book-mobile-tab-btn ${mobileTab === "content" ? "active" : ""}`}
+          onClick={() => setMobileTab("content")}
+        >
+          📖 Página do Livro
+        </button>
+      </div>
+
       {/* ESPINHA DE ARGOLAS DO FICHÁRIO */}
       <div className="binder-spine">
         <div className="binder-ring" />
@@ -20,7 +41,7 @@ export default function BookLayout({ sidebar, children }) {
       </div>
 
       {/* PÁGINA ESQUERDA (SIDEBAR & BOLSO) */}
-      <div className="book-left">
+      <div className={`book-left ${mobileTab === "sidebar" ? "mobile-visible" : "mobile-hidden"}`}>
         {sidebar}
         <div className="pocket-decoration">
           <div className="pocket-lace-trim" />
@@ -28,10 +49,10 @@ export default function BookLayout({ sidebar, children }) {
       </div>
 
       {/* PÁGINA DIREITA (FOLHA PAUTADA DE LEITURA/EDIÇÃO) */}
-      <div className="book-right">
+      <div className={`book-right ${mobileTab === "content" ? "mobile-visible" : "mobile-hidden"}`}>
         {children}
 
-        {/* MINI PLAYER DE ÁUDIO ESTÉTICO NO RODAPÉ DA PÁGINA (Inspired by Image 2) */}
+        {/* MINI PLAYER DE ÁUDIO ESTÉTICO NO RODAPÉ DA PÁGINA */}
         <div className="page-footer-player">
           <div className="player-controls">
             <span>⏮</span>

@@ -1,6 +1,7 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { getStoriesList, saveStory, saveChapter } from "../services/storage";
+import { getCurrentUser, isWriter, canEditStory } from "../services/auth";
 
 import "../styles/create.css";
 import "../styles/global.css";
@@ -26,13 +27,14 @@ const SUGGESTED_TAGS = [
 
 export default function CreateChapter() {
   const navigate = useNavigate();
+  const [currentUser, setCurrentUser] = useState(getCurrentUser());
   const [storiesList, setStoriesList] = useState(getStoriesList());
 
   const [activeTab, setActiveTab] = useState("chapter");
 
   // Estado para Formulário de Criar Nova História
   const [newStoryTitle, setNewStoryTitle] = useState("");
-  const [newStoryAuthor, setNewStoryAuthor] = useState("");
+  const [newStoryAuthor, setNewStoryAuthor] = useState(currentUser?.name || "");
   const [newStoryDesc, setNewStoryDesc] = useState("");
   const [newStoryCover, setNewStoryCover] = useState(PRESET_IMAGES[0].url);
 
@@ -47,6 +49,14 @@ export default function CreateChapter() {
   const [customTagInput, setCustomTagInput] = useState("");
 
   const [image, setImage] = useState(PRESET_IMAGES[0].url);
+
+  useEffect(() => {
+    const user = getCurrentUser();
+    setCurrentUser(user);
+    if (user?.name && !newStoryAuthor) {
+      setNewStoryAuthor(user.name);
+    }
+  }, []);
 
   const handleAddCustomTag = (e) => {
     if (e) e.preventDefault();
@@ -77,23 +87,29 @@ export default function CreateChapter() {
 
   function handleSaveStory(e) {
     if (e) e.preventDefault();
+    if (!isWriter(currentUser)) {
+      alert("Você precisa se inscrever como escritor para publicar histórias! 🌸");
+      navigate("/become-writer");
+      return;
+    }
     if (!newStoryTitle.trim()) {
       return alert("Por favor, informe o título da história! ✨");
     }
 
+    const authorName = newStoryAuthor.trim() || currentUser?.name || "Autor Anônimo";
     const savedStory = saveStory({
       title: newStoryTitle.trim(),
-      author: newStoryAuthor.trim() || "Autor Pipo",
+      author: authorName,
+      userId: currentUser?.id,
       description: newStoryDesc.trim() || "Uma história incrível criada no PipobookPipo.",
       coverImage: newStoryCover
-    });
+    }, currentUser);
 
     const updatedList = getStoriesList();
     setStoriesList(updatedList);
     setSelectedStoryTitle(savedStory.title);
 
     setNewStoryTitle("");
-    setNewStoryAuthor("");
     setNewStoryDesc("");
 
     alert(`História "${savedStory.title}" criada com sucesso! 📚✨`);
@@ -101,6 +117,11 @@ export default function CreateChapter() {
   }
 
   function handleSaveChapter() {
+    if (!isWriter(currentUser)) {
+      alert("Você precisa se inscrever como escritor para publicar capítulos! 🌸");
+      navigate("/become-writer");
+      return;
+    }
     if (!title.trim() || !content.trim()) {
       return alert("Por favor, preencha o título e o conteúdo do capítulo! ✨");
     }
@@ -108,13 +129,40 @@ export default function CreateChapter() {
     const newChapter = saveChapter({
       title: title.trim(),
       storyTitle: selectedStoryTitle,
+      author: currentUser?.name || "Autor",
+      userId: currentUser?.id,
       content,
       date,
       tags: tags.length > 0 ? tags : ["✨ Aconchegante"],
       image
-    });
+    }, currentUser);
 
     navigate(`/chapter/${newChapter.id}`);
+  }
+
+  // SE O USUÁRIO FOR LEITOR, MOSTRAR TELA DE CONVITE PARA SE TORNAR ESCRITOR
+  if (!isWriter(currentUser)) {
+    return (
+      <div className="create-page">
+        <div className="create-container" style={{ textAlign: "center", padding: "50px 20px" }}>
+          <span style={{ fontSize: "3rem" }}>📖🔒</span>
+          <h2 style={{ fontSize: "2rem", color: "var(--jacarta)", margin: "10px 0" }}>
+            Apenas Escritores Podem Criar Histórias
+          </h2>
+          <p style={{ color: "var(--brown-chocolate)", fontSize: "1.1rem", maxWidth: "550px", margin: "0 auto 25px auto" }}>
+            Você está cadastrado como <strong>Leitor</strong>. Para escrever seus próprios livros, criar capítulos e publicar no diário, torne-se um Escritor gratuitamente!
+          </p>
+          <div style={{ display: "flex", gap: "12px", justifyContent: "center", flexWrap: "wrap" }}>
+            <Link to="/" className="btn-outline">
+              ← Voltar ao Início
+            </Link>
+            <Link to="/become-writer" className="btn-primary" style={{ padding: "12px 24px" }}>
+              ✨ Quero me Tornar um Escritor!
+            </Link>
+          </div>
+        </div>
+      </div>
+    );
   }
 
   return (

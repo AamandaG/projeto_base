@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
-import { useNavigate, useParams } from "react-router-dom";
+import { useNavigate, useParams, Link } from "react-router-dom";
 import { getStoriesList, getChaptersByStory, updateStoryDetails, deleteStory } from "../services/storage";
+import { getCurrentUser, isWriter, canEditStory } from "../services/auth";
 
 import "../styles/editor.css";
 import "../styles/global.css";
@@ -9,6 +10,7 @@ export default function EditStory() {
   const { storyTitle } = useParams();
   const navigate = useNavigate();
   const decodedTitle = decodeURIComponent(storyTitle || "");
+  const [currentUser, setCurrentUser] = useState(getCurrentUser());
   
   const storiesList = getStoriesList();
   const existingStoryObj = storiesList.find((s) => s.title === decodedTitle) || {
@@ -27,11 +29,39 @@ export default function EditStory() {
   const [isSaving, setIsSaving] = useState(false);
 
   useEffect(() => {
+    setCurrentUser(getCurrentUser());
     setTitle(existingStoryObj.title);
     setAuthor(existingStoryObj.author || "");
     setDescription(existingStoryObj.description || "");
     setCoverImage(existingStoryObj.coverImage || "");
   }, [storyTitle]);
+
+  const isOwner = canEditStory(existingStoryObj, currentUser);
+
+  // GUARDA DE PERMISSÃO: Apenas o autor pode editar a história
+  if (!isOwner) {
+    return (
+      <div className="editor-page">
+        <div className="editor-container" style={{ textAlign: "center", padding: "50px 20px" }}>
+          <span style={{ fontSize: "3rem" }}>🔒📚</span>
+          <h2 style={{ fontSize: "1.8rem", color: "var(--jacarta)", margin: "10px 0" }}>
+            Acesso Restrito ao Autor da História
+          </h2>
+          <p style={{ color: "var(--brown-chocolate)", fontSize: "1.05rem", maxWidth: "520px", margin: "0 auto 20px auto" }}>
+            Você só tem permissão para editar suas próprias histórias. Esta obra foi escrita por <strong>{existingStoryObj.author || "outro escritor"}</strong>!
+          </p>
+          <div style={{ display: "flex", gap: "10px", justifyContent: "center", flexWrap: "wrap" }}>
+            <button className="btn-outline" onClick={() => navigate(-1)}>
+              ← Voltar
+            </button>
+            <Link to="/stories" className="btn-primary">
+              📚 Ver Minhas Histórias
+            </Link>
+          </div>
+        </div>
+      </div>
+    );
+  }
 
   const handleSave = () => {
     if (!title.trim()) {
@@ -42,7 +72,7 @@ export default function EditStory() {
     setIsSaving(true);
     updateStoryDetails(decodedTitle, {
       title: title.trim(),
-      author: author.trim(),
+      author: author.trim() || currentUser?.name || "Autor Anônimo",
       description: description.trim(),
       coverImage: coverImage.trim()
     });
@@ -63,11 +93,11 @@ export default function EditStory() {
   return (
     <div className="editor-page">
       <div className="editor-container">
-        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "25px", borderBottom: "2px dashed var(--middle-purple)", paddingBottom: "15px" }}>
+        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "25px", borderBottom: "2px dashed var(--middle-purple)", paddingBottom: "15px", flexWrap: "wrap", gap: "10px" }}>
           <button className="btn-outline" onClick={() => navigate(-1)}>
             ← Voltar
           </button>
-          <h2 style={{ fontSize: "1.8rem", color: "var(--jacarta)", margin: 0 }}>
+          <h2 style={{ fontSize: "1.8rem", color: "var(--jacarta)", margin: 0, textAlign: "center" }}>
             ✏️ Editar Informações da História
           </h2>
           <button className="btn-danger" onClick={handleDeleteStory}>
@@ -75,7 +105,7 @@ export default function EditStory() {
           </button>
         </div>
 
-        <div style={{ display: "grid", gridTemplateColumns: "2fr 1fr", gap: "25px", marginBottom: "25px" }}>
+        <div className="editor-grid-story-form" style={{ marginBottom: "25px" }}>
           <div className="form-main">
             <div className="form-group">
               <label>📖 Título da História:</label>
@@ -140,7 +170,7 @@ export default function EditStory() {
           ) : (
             <div style={{ display: "flex", flexDirection: "column", gap: "10px" }}>
               {chapters.map((chap) => (
-                <div key={chap.id} style={{ display: "flex", justifyContent: "space-between", alignItems: "center", background: "white", padding: "10px 15px", borderRadius: "10px", border: "1px solid #E8D3DF" }}>
+                <div key={chap.id} style={{ display: "flex", justifyContent: "space-between", alignItems: "center", background: "white", padding: "10px 15px", borderRadius: "10px", border: "1px solid #E8D3DF", flexWrap: "wrap", gap: "8px" }}>
                   <span style={{ fontWeight: "600", color: "var(--jacarta)" }}>{chap.title}</span>
                   <span style={{ fontSize: "0.85rem", color: "var(--old-lavender)", fontFamily: "Fredoka, sans-serif" }}>
                     📅 {chap.date || "Sem Data"}

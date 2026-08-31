@@ -1,48 +1,51 @@
 import { useState, useEffect } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useNavigate, useLocation } from "react-router-dom";
 import { getCurrentUser, logoutUser } from "../services/auth";
 import "../styles/global.css";
 
 export default function Topbar() {
   const navigate = useNavigate();
+  const location = useLocation();
   const [user, setUser] = useState(getCurrentUser());
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   useEffect(() => {
     setUser(getCurrentUser());
-  }, []);
+  }, [location.pathname]);
 
   const handleLogout = () => {
     logoutUser();
     setUser(null);
+    setMobileMenuOpen(false);
     navigate("/login");
   };
 
   return (
-    <header style={{ width: "100%", background: "rgba(255, 253, 249, 0.95)", borderBottom: "2px dashed var(--middle-purple)", padding: "10px 30px", display: "flex", justifyContent: "space-between", alignItems: "center", position: "sticky", top: 0, zIndex: 100, backdropFilter: "blur(6px)", boxShadow: "0 4px 15px rgba(58, 52, 91, 0.08)" }}>
+    <header className="topbar-header">
       {/* LOGO PIPO NO CANTO SUPERIOR ESQUERDO */}
-      <Link to="/" style={{ textDecoration: "none", display: "flex", alignItems: "center", gap: "10px" }}>
+      <Link to="/" className="topbar-logo" onClick={() => setMobileMenuOpen(false)}>
         <img
           src="/pipo-logo.png"
           alt="Pipo Logo"
-          style={{ height: "55px", objectFit: "contain", filter: "drop-shadow(0 2px 5px rgba(58, 52, 91, 0.15))" }}
+          className="topbar-logo-img"
         />
-        <div>
-          <span style={{ fontFamily: "Playfair Display", fontSize: "1.2rem", fontWeight: "bold", color: "var(--jacarta)", display: "block", lineHeight: "1" }}>
+        <div className="topbar-logo-text">
+          <span className="topbar-brand-title">
             PipobookPipo
           </span>
-          <span style={{ fontFamily: "Fredoka, sans-serif", fontSize: "0.72rem", color: "var(--middle-purple)", fontWeight: "500" }}>
+          <span className="topbar-brand-subtitle">
             Diário & Livro de Memórias
           </span>
         </div>
       </Link>
 
-      {/* LINKS DE NAVEGAÇÃO */}
-      <nav style={{ display: "flex", alignItems: "center", gap: "16px" }}>
-        <Link to="/feed" style={{ color: "var(--jacarta)", textDecoration: "none", fontWeight: "600", fontSize: "0.95rem", display: "flex", alignItems: "center", gap: "4px" }}>
-          📜 Explore (Feed de Histórias)
+      {/* LINKS DE NAVEGAÇÃO DESKTOP */}
+      <nav className="topbar-nav-desktop">
+        <Link to="/feed" className="topbar-nav-link">
+          📜 Explore (Feed)
         </Link>
 
-        <Link to="/stories" style={{ color: "var(--jacarta)", textDecoration: "none", fontWeight: "600", fontSize: "0.95rem", display: "flex", alignItems: "center", gap: "4px" }}>
+        <Link to="/stories" className="topbar-nav-link">
           📚 Livros
         </Link>
 
@@ -59,10 +62,10 @@ export default function Topbar() {
         )}
       </nav>
 
-      {/* PERFIL / LOGIN */}
-      <div style={{ display: "flex", alignItems: "center", gap: "12px" }}>
+      {/* PERFIL / LOGIN DESKTOP */}
+      <div className="topbar-user-desktop">
         {user ? (
-          <div style={{ display: "flex", alignItems: "center", gap: "10px", background: "#FFF0F6", padding: "6px 12px", borderRadius: "20px", border: "1.5px solid var(--middle-purple)" }}>
+          <div className="topbar-user-badge">
             <span style={{ fontSize: "1.2rem" }}>
               {user.role === "writer" ? "✍️" : "📖"}
             </span>
@@ -76,7 +79,7 @@ export default function Topbar() {
             </div>
             <button
               onClick={handleLogout}
-              style={{ background: "none", border: "none", cursor: "pointer", fontSize: "0.9rem", color: "#C84B68", marginLeft: "4px" }}
+              className="topbar-logout-btn"
               title="Sair da Conta"
             >
               🚪
@@ -88,6 +91,69 @@ export default function Topbar() {
           </Link>
         )}
       </div>
+
+      {/* BOTÃO HAMBURGUER MOBILE */}
+      <button
+        className="topbar-hamburger-btn"
+        onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+        aria-label="Abrir menu"
+      >
+        {mobileMenuOpen ? "✖" : "☰"}
+      </button>
+
+      {/* MENU MOBILE EXPANSÍVEL / DRAWER */}
+      {mobileMenuOpen && (
+        <div className="topbar-mobile-menu">
+          <Link to="/" className="topbar-mobile-link" onClick={() => setMobileMenuOpen(false)}>
+            🏠 Início
+          </Link>
+          <Link to="/feed" className="topbar-mobile-link" onClick={() => setMobileMenuOpen(false)}>
+            📜 Explore (Feed de Livros)
+          </Link>
+          <Link to="/stories" className="topbar-mobile-link" onClick={() => setMobileMenuOpen(false)}>
+            📚 Estante de Histórias
+          </Link>
+
+          {user && user.role === "writer" && (
+            <Link to="/create" className="topbar-mobile-link highlight-writer" onClick={() => setMobileMenuOpen(false)}>
+              ✏️ Criar Nova História ou Capítulo
+            </Link>
+          )}
+
+          {user && user.role === "reader" && (
+            <Link to="/become-writer" className="topbar-mobile-link highlight-reader" onClick={() => setMobileMenuOpen(false)}>
+              ✨ Tornar-se Escritor (Publicar Livros)
+            </Link>
+          )}
+
+          <div className="topbar-mobile-user-section">
+            {user ? (
+              <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", width: "100%" }}>
+                <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
+                  <span style={{ fontSize: "1.4rem" }}>{user.role === "writer" ? "✍️" : "📖"}</span>
+                  <div>
+                    <strong style={{ display: "block", color: "var(--jacarta)", fontSize: "0.95rem" }}>{user.name}</strong>
+                    <span style={{ fontSize: "0.78rem", color: "var(--old-lavender)" }}>
+                      {user.role === "writer" ? "Escritor(a)" : "Leitor(a)"}
+                    </span>
+                  </div>
+                </div>
+                <button
+                  onClick={handleLogout}
+                  className="btn-danger"
+                  style={{ fontSize: "0.8rem", padding: "6px 12px" }}
+                >
+                  🚪 Sair
+                </button>
+              </div>
+            ) : (
+              <Link to="/login" className="btn-primary" style={{ width: "100%", textAlign: "center", justifyContent: "center" }} onClick={() => setMobileMenuOpen(false)}>
+                🔑 Entrar ou Cadastrar
+              </Link>
+            )}
+          </div>
+        </div>
+      )}
     </header>
   );
 }

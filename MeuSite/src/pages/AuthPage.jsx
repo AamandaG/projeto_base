@@ -46,14 +46,14 @@ export default function AuthPage() {
     <div style={{ minHeight: "100vh", background: "var(--queen-pink)", backgroundImage: "repeating-linear-gradient(45deg, var(--queen-pink) 0px, var(--queen-pink) 15px, #F8D7E6 15px, #F8D7E6 30px)" }}>
       <Topbar />
 
-      <div style={{ display: "flex", justifyContent: "center", alignItems: "center", padding: "40px 20px" }}>
-        <div style={{ background: "var(--paper-bg)", border: "3px solid var(--middle-purple)", borderRadius: "30px", padding: "40px", maxWidth: "520px", width: "100%", boxShadow: "0 20px 45px rgba(58, 52, 91, 0.2)", position: "relative" }}>
+      <div style={{ display: "flex", justifyContent: "center", alignItems: "center", padding: "20px 12px" }}>
+        <div style={{ background: "var(--paper-bg)", border: "3px solid var(--middle-purple)", borderRadius: "28px", padding: "30px 20px", maxWidth: "520px", width: "100%", boxShadow: "0 20px 45px rgba(58, 52, 91, 0.2)", position: "relative" }}>
           
           <div style={{ textAlign: "center", marginBottom: "25px" }}>
             <span className="script-font" style={{ fontSize: "2.2rem", color: "var(--middle-purple)" }}>
               bem-vindo de volta...
             </span>
-            <h1 style={{ fontSize: "2.2rem", color: "var(--jacarta)", margin: "4px 0" }}>
+            <h1 style={{ fontSize: "2rem", color: "var(--jacarta)", margin: "4px 0" }}>
               {isLoginMode ? "🔑 Entrar no Diário" : "✨ Criar Sua Conta"}
             </h1>
             <p style={{ color: "var(--old-lavender)", fontSize: "0.95rem" }}>
@@ -66,7 +66,7 @@ export default function AuthPage() {
             <span style={{ fontSize: "0.8rem", color: "var(--jacarta)", fontWeight: "bold", display: "block", marginBottom: "8px" }}>
               ⚡ Entrar Rápido para Testar:
             </span>
-            <div style={{ display: "flex", gap: "10px", justifyContent: "center" }}>
+            <div style={{ display: "flex", gap: "10px", justifyContent: "center", flexWrap: "wrap" }}>
               <button type="button" className="btn-secondary" style={{ fontSize: "0.8rem", padding: "6px 12px" }} onClick={() => handleQuickLogin("reader")}>
                 📖 Entrar como Leitor
               </button>
@@ -125,14 +125,14 @@ export default function AuthPage() {
             {!isLoginMode && (
               <div className="form-group">
                 <label>✨ Escolha o seu Tipo de Perfil:</label>
-                <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "12px", marginTop: "4px" }}>
+                <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(130px, 1fr))", gap: "12px", marginTop: "4px" }}>
                   <div
                     onClick={() => setRole("reader")}
                     style={{
                       border: `2px solid ${role === "reader" ? "var(--middle-purple)" : "#E8D3DF"}`,
                       background: role === "reader" ? "#FFF0F6" : "white",
                       borderRadius: "14px",
-                      padding: "12px",
+                      padding: "12px 8px",
                       cursor: "pointer",
                       textAlign: "center",
                       transition: "0.2s"
@@ -141,7 +141,7 @@ export default function AuthPage() {
                     <span style={{ fontSize: "1.6rem", display: "block" }}>📖</span>
                     <strong style={{ color: "var(--jacarta)", fontSize: "0.95rem" }}>Apenas Leitor</strong>
                     <span style={{ display: "block", fontSize: "0.75rem", color: "var(--old-lavender)", marginTop: "4px" }}>
-                      Para ler livros, curtir e deixar recadinhos!
+                      Para ler livros, curtir e recadinhos!
                     </span>
                   </div>
 
@@ -151,7 +151,7 @@ export default function AuthPage() {
                       border: `2px solid ${role === "writer" ? "var(--middle-purple)" : "#E8D3DF"}`,
                       background: role === "writer" ? "#FFF0F6" : "white",
                       borderRadius: "14px",
-                      padding: "12px",
+                      padding: "12px 8px",
                       cursor: "pointer",
                       textAlign: "center",
                       transition: "0.2s"
@@ -160,7 +160,7 @@ export default function AuthPage() {
                     <span style={{ fontSize: "1.6rem", display: "block" }}>✍️</span>
                     <strong style={{ color: "var(--jacarta)", fontSize: "0.95rem" }}>Quero ser Escritor</strong>
                     <span style={{ display: "block", fontSize: "0.75rem", color: "var(--old-lavender)", marginTop: "4px" }}>
-                      Para criar histórias, publicar e montar diários!
+                      Para criar e publicar histórias!
                     </span>
                   </div>
                 </div>

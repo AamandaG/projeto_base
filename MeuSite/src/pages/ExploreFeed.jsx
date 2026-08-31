@@ -44,13 +44,13 @@ export default function ExploreFeed() {
     <div style={{ minHeight: "100vh", background: "var(--queen-pink)", backgroundImage: "repeating-linear-gradient(45deg, var(--queen-pink) 0px, var(--queen-pink) 15px, #F8D7E6 15px, #F8D7E6 30px)" }}>
       <Topbar />
 
-      <main style={{ maxWidth: "1000px", margin: "0 auto", padding: "40px 20px" }}>
+      <main className="feed-main-container">
         {/* CABEÇALHO DO FEED DO LEITOR */}
-        <div style={{ background: "var(--paper-bg)", border: "3px solid var(--middle-purple)", borderRadius: "28px", padding: "30px 35px", marginBottom: "35px", boxShadow: "0 15px 35px rgba(58, 52, 91, 0.15)", textAlign: "center" }}>
-          <span className="script-font" style={{ fontSize: "2.2rem", color: "var(--middle-purple)" }}>
+        <div className="feed-header-card">
+          <span className="script-font" style={{ fontSize: "2.2rem", color: "var(--middle-purple)", display: "block" }}>
             estante virtual de livros...
           </span>
-          <h1 style={{ fontSize: "2.4rem", color: "var(--jacarta)", margin: "4px 0 10px 0" }}>
+          <h1 style={{ fontSize: "2.2rem", color: "var(--jacarta)", margin: "4px 0 10px 0", lineHeight: "1.2" }}>
             📚 Explore as Capas dos Livros
           </h1>
           <p style={{ color: "var(--brown-chocolate)", fontSize: "1.05rem", maxWidth: "600px", margin: "0 auto 20px auto" }}>
@@ -62,7 +62,7 @@ export default function ExploreFeed() {
             <input
               type="text"
               className="form-input"
-              placeholder="🔍 Buscar por título da história ou autor..."
+              placeholder="🔍 Buscar por título ou autor..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               style={{ borderRadius: "20px", padding: "10px 18px", fontSize: "0.95rem" }}
@@ -81,67 +81,46 @@ export default function ExploreFeed() {
 
         {/* GRADE APENAS COM AS CAPAS DOS LIVROS */}
         {filteredStories.length === 0 ? (
-          <div style={{ background: "white", padding: "40px", borderRadius: "20px", textAlign: "center", border: "2px dashed var(--middle-purple)" }}>
+          <div style={{ background: "white", padding: "40px 20px", borderRadius: "20px", textAlign: "center", border: "2px dashed var(--middle-purple)" }}>
             <span style={{ fontSize: "2.5rem" }}>🔍</span>
             <h3 style={{ color: "var(--jacarta)", margin: "10px 0 6px 0" }}>Nenhuma história encontrada</h3>
             <p style={{ color: "var(--old-lavender)" }}>Tente pesquisar por outros termos!</p>
           </div>
         ) : (
-          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(220px, 1fr))", gap: "30px" }}>
+          <div className="feed-books-grid">
             {filteredStories.map((story) => {
               const chapters = storiesMap[story.title] || [];
               return (
                 <div
                   key={story.id || story.title}
+                  className="feed-book-card"
                   onClick={() => setSelectedStory(story)}
-                  style={{
-                    background: "var(--paper-bg)",
-                    border: "3px solid var(--middle-purple)",
-                    borderRadius: "22px",
-                    padding: "18px",
-                    boxShadow: "0 10px 25px rgba(58, 52, 91, 0.15)",
-                    cursor: "pointer",
-                    transition: "all 0.3s ease",
-                    display: "flex",
-                    flexDirection: "column",
-                    alignItems: "center",
-                    textAlign: "center",
-                    position: "relative"
-                  }}
-                  onMouseEnter={(e) => {
-                    e.currentTarget.style.transform = "translateY(-8px) scale(1.02)";
-                    e.currentTarget.style.borderColor = "var(--brown-chocolate)";
-                  }}
-                  onMouseLeave={(e) => {
-                    e.currentTarget.style.transform = "translateY(0px) scale(1)";
-                    e.currentTarget.style.borderColor = "var(--middle-purple)";
-                  }}
                 >
                   {/* FITA ADESIVA NA CAPA DO LIVRO */}
-                  <div style={{ position: "absolute", top: "-8px", left: "50%", transform: "translateX(-50%) rotate(-1deg)", width: "55px", height: "16px", background: "rgba(243, 200, 221, 0.85)", border: "1px dashed rgba(209, 131, 169, 0.6)", zIndex: 2 }} />
+                  <div className="feed-book-tape" />
 
                   {/* CAPA DO LIVRO */}
-                  <div style={{ width: "100%", height: "230px", background: "white", padding: "6px", borderRadius: "12px", border: "1px solid #E5D5DF", boxShadow: "0 4px 12px rgba(0,0,0,0.12)", marginBottom: "14px", overflow: "hidden" }}>
+                  <div className="feed-book-cover-wrap">
                     {story.coverImage ? (
-                      <img src={story.coverImage} alt={story.title} style={{ width: "100%", height: "100%", objectFit: "cover", borderRadius: "8px" }} />
+                      <img src={story.coverImage} alt={story.title} className="feed-book-cover-img" />
                     ) : (
-                      <div style={{ width: "100%", height: "100%", display: "flex", justifyContent: "center", alignItems: "center", background: "var(--queen-pink)", color: "var(--jacarta)", fontSize: "2rem" }}>
+                      <div className="feed-book-cover-placeholder">
                         📚
                       </div>
                     )}
                   </div>
 
                   {/* TÍTULO E AUTOR DO LIVRO */}
-                  <h3 style={{ fontSize: "1.25rem", color: "var(--jacarta)", fontFamily: "Playfair Display", margin: "0 0 4px 0", lineHeight: "1.2" }}>
+                  <h3 className="feed-book-title">
                     {story.title}
                   </h3>
 
-                  <span style={{ fontSize: "0.82rem", color: "var(--old-lavender)", fontWeight: "500", marginBottom: "12px" }}>
+                  <span className="feed-book-author">
                     ✍️ {story.author || "Autor Anônimo"}
                   </span>
 
                   <div style={{ marginTop: "auto", width: "100%" }}>
-                    <span style={{ display: "inline-block", background: "#FFF0F6", border: "1px solid var(--middle-purple)", color: "var(--brown-chocolate)", padding: "4px 10px", borderRadius: "10px", fontSize: "0.78rem", fontWeight: "bold", marginBottom: "10px" }}>
+                    <span className="feed-book-chapters-badge">
                       📖 {chapters.length} capítulo(s)
                     </span>
 

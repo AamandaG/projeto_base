@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
-import { useNavigate, useParams } from "react-router-dom";
-import { getChapterById, updateChapter, deleteChapter } from "../services/storage";
+import { useNavigate, useParams, Link } from "react-router-dom";
+import { getChapterById, updateChapter, deleteChapter, getStoriesList } from "../services/storage";
+import { getCurrentUser, isWriter, canEditChapter } from "../services/auth";
 
 import "../styles/editor.css";
 import "../styles/global.css";
@@ -8,6 +9,7 @@ import "../styles/global.css";
 export default function EditChapter() {
   const { id } = useParams();
   const navigate = useNavigate();
+  const [currentUser, setCurrentUser] = useState(getCurrentUser());
   const chapter = getChapterById(id);
 
   const [title, setTitle] = useState(chapter?.title || "");
@@ -17,6 +19,7 @@ export default function EditChapter() {
   const [isSaving, setIsSaving] = useState(false);
 
   useEffect(() => {
+    setCurrentUser(getCurrentUser());
     if (chapter) {
       setTitle(chapter.title || "");
       setContent(chapter.content || "");
@@ -27,11 +30,40 @@ export default function EditChapter() {
 
   if (!chapter) {
     return (
-      <div className="editor-page" style={{ textAlign: "center", paddingTop: "80px" }}>
+      <div className="editor-page" style={{ textAlign: "center", paddingTop: "80px", padding: "20px" }}>
         <h2>Capítulo não encontrado 🌸</h2>
         <button className="btn-primary" onClick={() => navigate("/stories")}>
-          Voltar
+          Voltar para Histórias
         </button>
+      </div>
+    );
+  }
+
+  const storiesList = getStoriesList();
+  const parentStory = storiesList.find((s) => s.title === chapter.storyTitle);
+  const isOwner = canEditChapter(chapter, parentStory, currentUser);
+
+  // GUARDA DE PERMISSÃO: Apenas o autor pode editar o seu capítulo
+  if (!isOwner) {
+    return (
+      <div className="editor-page">
+        <div className="editor-container" style={{ textAlign: "center", padding: "50px 20px" }}>
+          <span style={{ fontSize: "3rem" }}>🔒✨</span>
+          <h2 style={{ fontSize: "1.8rem", color: "var(--jacarta)", margin: "10px 0" }}>
+            Acesso Restrito ao Autor
+          </h2>
+          <p style={{ color: "var(--brown-chocolate)", fontSize: "1.05rem", maxWidth: "520px", margin: "0 auto 20px auto" }}>
+            Você só pode editar ou excluir os capítulos das suas próprias histórias. Este capítulo pertence a outro escritor!
+          </p>
+          <div style={{ display: "flex", gap: "10px", justifyContent: "center", flexWrap: "wrap" }}>
+            <button className="btn-outline" onClick={() => navigate(-1)}>
+              ← Voltar
+            </button>
+            <Link to="/stories" className="btn-primary">
+              📚 Ver Minhas Histórias
+            </Link>
+          </div>
+        </div>
       </div>
     );
   }
@@ -55,12 +87,12 @@ export default function EditChapter() {
   return (
     <div className="editor-page">
       <div className="editor-container">
-        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "20px", borderBottom: "2px dashed var(--middle-purple)", paddingBottom: "15px" }}>
+        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "20px", borderBottom: "2px dashed var(--middle-purple)", paddingBottom: "15px", flexWrap: "wrap", gap: "10px" }}>
           <button className="btn-outline" onClick={() => navigate(-1)}>
             ← Voltar
           </button>
 
-          <h2 style={{ fontSize: "1.8rem", color: "var(--jacarta)", margin: 0 }}>
+          <h2 style={{ fontSize: "1.8rem", color: "var(--jacarta)", margin: 0, textAlign: "center" }}>
             ✏️ Editar Capítulo
           </h2>
 
@@ -80,7 +112,7 @@ export default function EditChapter() {
           />
         </div>
 
-        <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "15px", marginBottom: "20px" }}>
+        <div className="editor-grid-two-col">
           <div className="form-group">
             <label>✨ Humor / Sentimento:</label>
             <input

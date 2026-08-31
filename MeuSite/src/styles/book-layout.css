@@ -1,4 +1,4 @@
-/* CONTAINER DE FICHO / LIVRO ABERTO (DOUBLE PAGE) */
+/* CONTAINER DE FICHÁRIO / LIVRO ABERTO (DOUBLE PAGE) */
 .book-container {
   width: 100%;
   max-width: 1350px;
@@ -14,6 +14,33 @@
   display: flex;
   position: relative;
   overflow: hidden;
+}
+
+/* SELETOR MOBILE ENTRE ÍNDICE E CONTEÚDO */
+.book-mobile-tab-switch {
+  display: none;
+  width: 100%;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.book-mobile-tab-btn {
+  flex: 1;
+  padding: 10px 12px;
+  background: white;
+  border: 2px solid var(--middle-purple);
+  border-radius: 14px;
+  font-family: "Fredoka", sans-serif;
+  font-size: 0.9rem;
+  color: var(--jacarta);
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.book-mobile-tab-btn.active {
+  background: var(--middle-purple);
+  color: white;
+  font-weight: 600;
 }
 
 /* ESPINHA CENTRAL DE ARGOLAS DO FICHÁRIO */
@@ -85,7 +112,7 @@
   box-shadow: inset -5px 0 15px rgba(209, 131, 169, 0.1);
 }
 
-/* BOLSO INFERIOR DO FICHÁRIO (Inspired by Image 2 pocket) */
+/* BOLSO INFERIOR DO FICHÁRIO */
 .pocket-decoration {
   position: absolute;
   bottom: 0;
@@ -146,14 +173,65 @@
   line-height: 32px;
 }
 
-/* BARRA DE ÁUDIO ESTÉTICA NO RODAPÉ DA PÁGINA (Bottom Music Player Bar inspired by Image 2) */
+/* MOLDURA DE FOTO NA LEITURA (RESPONSIVA) */
+.chapter-reading-photo-container {
+  float: right;
+  margin: 0 0 20px 25px;
+  max-width: 260px;
+}
+
+.chapter-reading-photo-frame {
+  background: white;
+  padding: 10px 10px 24px 10px;
+  border: 1px solid #E5D5DF;
+  border-radius: 4px;
+  box-shadow: 0 6px 16px rgba(0,0,0,0.12);
+  position: relative;
+  transform: rotate(1.5deg);
+}
+
+.chapter-reading-photo-tape {
+  position: absolute;
+  top: -8px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 65px;
+  height: 18px;
+  background: rgba(243, 200, 221, 0.85);
+  border: 1px dashed rgba(209, 131, 169, 0.6);
+}
+
+.chapter-reading-photo-img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  border-radius: 2px;
+}
+
+.chapter-reading-photo-caption {
+  text-align: center;
+  margin-top: 8px;
+  font-family: "Mea Culpa", cursive;
+  font-size: 1.2rem;
+  color: var(--old-lavender);
+}
+
+.chapter-reading-text-body {
+  font-size: 1.25rem;
+  color: var(--brown-chocolate);
+  white-space: pre-wrap;
+  min-height: 260px;
+  line-height: 32px;
+}
+
+/* BARRA DE ÁUDIO ESTÉTICA NO RODAPÉ DA PÁGINA */
 .page-footer-player {
   position: sticky;
   bottom: -30px;
   left: 0;
   right: 0;
   background: rgba(255, 255, 255, 0.95);
-  border: 1.5 solid var(--middle-purple);
+  border: 1.5px solid var(--middle-purple);
   border-radius: 20px;
   padding: 10px 20px;
   margin-top: 40px;
@@ -198,11 +276,19 @@
   background: var(--middle-purple);
 }
 
-/* RESPONSIVIDADE DO LIVRO */
-@media (max-width: 1024px) {
+/* RESPONSIVIDADE COMPLETA DO LIVRO PARA MOBILE */
+@media (max-width: 900px) {
   .book-container {
     flex-direction: column;
     min-height: auto;
+    margin: 12px 8px;
+    padding: 16px 12px;
+    border-radius: 24px;
+    box-shadow: 0 10px 25px rgba(58, 52, 91, 0.2);
+  }
+
+  .book-mobile-tab-switch {
+    display: flex;
   }
 
   .binder-spine, .binder-charm-ribbon {
@@ -212,12 +298,49 @@
   .book-left {
     width: 100%;
     border-right: none;
-    border-bottom: 3px dashed var(--middle-purple);
-    border-radius: 25px 25px 0 0;
+    border-radius: 18px;
+    padding: 18px 14px;
+  }
+
+  .book-left.mobile-hidden {
+    display: none;
   }
 
   .book-right {
-    border-radius: 0 0 25px 25px;
-    padding: 30px 25px;
+    border-radius: 18px;
+    padding: 24px 16px 40px 16px;
+  }
+
+  .book-right.mobile-hidden {
+    display: none;
+  }
+
+  .pocket-decoration {
+    display: none;
+  }
+
+  .chapter-reading-photo-container {
+    float: none;
+    max-width: 100%;
+    margin: 15px 0 20px 0;
+  }
+
+  .chapter-reading-photo-img {
+    height: 220px;
+  }
+
+  .chapter-reading-text-body {
+    font-size: 1.12rem;
+    line-height: 30px;
+  }
+
+  .page-footer-player {
+    flex-direction: column;
+    gap: 8px;
+    padding: 8px 12px;
+  }
+
+  .player-bar {
+    width: 100px;
   }
 }

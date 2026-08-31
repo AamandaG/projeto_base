@@ -9,6 +9,7 @@ const DEFAULT_STORIES = [
     id: "story-1",
     title: "Meu Diário de Memórias",
     author: "Amanda",
+    userId: "user-writer-1",
     description: "Um espaço aconchegante para guardar lembranças, pensamentos e sentimentos do dia a dia.",
     coverImage: "https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?q=80&w=600&auto=format&fit=crop"
   },
@@ -16,6 +17,7 @@ const DEFAULT_STORIES = [
     id: "story-2",
     title: "O Conto das Estrelas",
     author: "Escritor Mágico",
+    userId: "user-magic-writer",
     description: "Uma jornada inspiradora através dos segredos do universo e da noite estrelada.",
     coverImage: "https://images.unsplash.com/photo-1512820790803-83ca734da794?q=80&w=600&auto=format&fit=crop"
   }
@@ -27,6 +29,8 @@ const DEFAULT_CHAPTERS = [
     id: 1724150000000,
     title: "Boas-vindas ao meu Diário",
     storyTitle: "Meu Diário de Memórias",
+    author: "Amanda",
+    userId: "user-writer-1",
     content: "Oi! Seja muito bem-vindo ao meu diário aconchegante! Aqui é o espaço perfeito onde guardo meus pensamentos, reflexões diárias, histórias e sonhos.\n\nUse o painel ao lado para navegar entre os capítulos, criar novas histórias e personalizar cada cantinho do seu livro com fotos e decorações fofas! ✨ ♡",
     date: "2026-08-20",
     tags: ["🏷️ Diário", "✨ Aconchegante", "🎀 Memórias"],
@@ -36,6 +40,8 @@ const DEFAULT_CHAPTERS = [
     id: 1724153600000,
     title: "Capítulo 1: O Início de uma Jornada",
     storyTitle: "O Conto das Estrelas",
+    author: "Escritor Mágico",
+    userId: "user-magic-writer",
     content: "Era uma tarde ensolarada e calma quando decidi começar este novo livro. O vento suave soprava pela janela trazendo o aroma de flores frescas e chá de camomila.\n\nCada página escrita é um passo a mais nessa jornada de imaginação e sentimentos guardados com muito carinho.",
     date: "2026-08-19",
     tags: ["🌸 Fantasia", "☕ Inspirado"],
@@ -45,6 +51,8 @@ const DEFAULT_CHAPTERS = [
     id: 1724157200000,
     title: "Capítulo 2: Segredos e Memórias",
     storyTitle: "O Conto das Estrelas",
+    author: "Escritor Mágico",
+    userId: "user-magic-writer",
     content: "As estrelas começaram a surgir no céu noturno. Em silêncio, anotei os pequenos detalhes que fizeram o dia de hoje tão especial. A música suave tocando ao fundo torna o momento ainda mais mágico.",
     date: "2026-08-18",
     tags: ["🌙 Mistério", "✨ Poesia"],
@@ -68,7 +76,7 @@ export function getStoriesList() {
   }
 }
 
-export function saveStory(storyData) {
+export function saveStory(storyData, currentUser = null) {
   const stories = getStoriesList();
   const titleTrimmed = storyData.title?.trim() || "Minha Nova História";
 
@@ -77,7 +85,8 @@ export function saveStory(storyData) {
   const newStory = {
     id: existingIndex !== -1 ? stories[existingIndex].id : Date.now(),
     title: titleTrimmed,
-    author: storyData.author?.trim() || "Autor Anônimo",
+    author: storyData.author?.trim() || (currentUser?.name ? currentUser.name : "Autor Anônimo"),
+    userId: storyData.userId || currentUser?.id || (existingIndex !== -1 ? stories[existingIndex].userId : "user-writer-1"),
     description: storyData.description?.trim() || "Uma história especial escrita no diário.",
     coverImage: storyData.coverImage || "https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?q=80&w=600&auto=format&fit=crop",
     createdAt: new Date().toISOString().split("T")[0]
@@ -138,15 +147,15 @@ export function getChapters() {
   }
 }
 
-export function saveChapter(chapter) {
+export function saveChapter(chapter, currentUser = null) {
   const chapters = getChapters();
   const today = new Date().toISOString().split('T')[0];
   const storyTitle = chapter.storyTitle?.trim() || "Minha História";
 
   const storiesList = getStoriesList();
-  const storyExists = storiesList.some((s) => s.title.toLowerCase() === storyTitle.toLowerCase());
-  if (!storyExists) {
-    saveStory({ title: storyTitle, author: "Autor do Diário", description: "História criada ao registrar capítulo." });
+  const storyObj = storiesList.find((s) => s.title.toLowerCase() === storyTitle.toLowerCase());
+  if (!storyObj) {
+    saveStory({ title: storyTitle, author: chapter.author || currentUser?.name || "Autor do Diário", description: "História criada ao registrar capítulo." }, currentUser);
   }
 
   // Tratamento de Tags
@@ -154,10 +163,15 @@ export function saveChapter(chapter) {
     ? chapter.tags
     : (chapter.mood ? [chapter.mood] : ["✨ Aconchegante"]);
 
+  const authorName = chapter.author?.trim() || (currentUser?.name ? currentUser.name : (storyObj?.author || "Autor do Diário"));
+  const authorUserId = chapter.userId || currentUser?.id || storyObj?.userId || "user-writer-1";
+
   const newChapter = {
     id: Date.now(),
     title: chapter.title || "Capítulo Sem Título",
     storyTitle: storyTitle,
+    author: authorName,
+    userId: authorUserId,
     content: chapter.content || "",
     date: chapter.date || today,
     tags: formattedTags,
